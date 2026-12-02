@@ -10,14 +10,6 @@ output "tls_secret_name" {
   value = var.tls_secret_name
 }
 
-output "parent_project" {
-  value = var.parent_project
-}
-
-output "api_key_secret_name" {
-  value = var.api_key_secret_name
-}
-
-output "cluster_id" {
-  value = var.cluster_id
+output "sbom_namespace" {
+  value = var.sbom_namespace
 }

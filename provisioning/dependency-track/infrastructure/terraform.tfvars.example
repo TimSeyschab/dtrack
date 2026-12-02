@@ -1,12 +1,6 @@
-kube_context = "kind-dtrack-poc"
-kubeconfig   = "~/.kube/config"
-
-# For the local registry, see kind/registry.sh.
-# registry_proxies = ["localhost:5500=172.18.0.5:5000"]
-
 # For an existing cluster:
-# install_ingress_controller = false
 # ingress_class              = "your-ingress-class"
 # ingress_host               = "dtrack.example.org"
 # postgres_storage_class     = "your-storage-class"
 # api_storage_class          = "your-storage-class"
+

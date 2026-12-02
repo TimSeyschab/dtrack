@@ -6,10 +6,6 @@ variable "dependency_track_url" {
   type = string
 }
 
-variable "api_key_secret_name" {
-  type = string
-}
-
 variable "cluster_id" {
   type = string
 }
@@ -42,4 +38,32 @@ variable "insecure_http_registry" {
 variable "resources" {
   type    = object({ requests = map(string), limits = map(string) })
   default = { requests = { cpu = "250m", memory = "256Mi" }, limits = { cpu = "2", memory = "2Gi" } }
+}
+
+variable "service_account_name" {
+  type = string
+}
+
+variable "parent_project_id" {
+  type = string
+}
+
+variable "wif_provider" {
+  type = string
+}
+
+variable "dtrack_service_account" {
+  type = string
+}
+
+variable "wif_audience" {
+  type = string
+}
+
+variable "token_expiration_seconds" {
+  type = number
+  validation {
+    condition     = var.token_expiration_seconds >= 600 && floor(var.token_expiration_seconds) == var.token_expiration_seconds
+    error_message = "The projected token lifetime must be an integer of at least 600 seconds."
+  }
 }

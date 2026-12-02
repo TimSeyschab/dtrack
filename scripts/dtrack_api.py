@@ -10,8 +10,8 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 LOCAL = Path(os.environ.get("POC_LOCAL_DIR", ".local"))
-PASSWORD_FILE = LOCAL / "admin-password"
-URL = os.environ.get("DTRACK_URL", "https://dtrack.localhost:8443").rstrip("/")
+PASSWORD_FILE = Path(os.environ.get("DTRACK_ADMIN_PASSWORD_FILE", str(LOCAL / "admin-password")))
+URL = os.environ.get("DTRACK_URL", "https://localhost:8443").rstrip("/")
 CONTEXT = os.environ.get("KUBE_CONTEXT", "kind-dtrack-poc")
 
 
@@ -29,11 +29,9 @@ class DependencyTrack:
         self.ssl = ssl.create_default_context(cafile=cert or None)
         self.token = None
 
-    def request(self, path, method="GET", data=None, *, form=False, key=None, query=None):
+    def request(self, path, method="GET", data=None, *, form=False, query=None):
         headers = {}
-        if key:
-            headers["X-Api-Key"] = key
-        elif self.token:
+        if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
         body = None
         if data is not None:
@@ -79,4 +77,4 @@ def kubectl(*args, data=None):
 def protected_value(path):
     if path.stat().st_mode & 0o077:
         raise ValueError(f"{path} must have permissions 0600 or stricter")
-    return path.read_text().strip()
+    return path.read_text().rstrip("\n")

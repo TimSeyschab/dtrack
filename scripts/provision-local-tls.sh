@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 
 dir=${POC_LOCAL_DIR:-.local}
-host=${DTRACK_HOST:-dtrack.localhost}
+host=${DTRACK_HOST:-localhost}
 secret=${DTRACK_TLS_SECRET:-dtrack-tls}
 mkdir -p "$dir"
 if [[ ! -s "$dir/tls.crt" || ! -s "$dir/tls.key" ]]; then

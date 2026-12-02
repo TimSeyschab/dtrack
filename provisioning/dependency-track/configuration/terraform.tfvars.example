@@ -1,0 +1,6 @@
+# Optional configuration. Supply user_passwords from a protected source.
+teams = { observers = ["VIEW_PORTFOLIO"] }
+users = {
+  analyst = { fullname = "Portfolio Analyst", email = "analyst@example.org", teams = ["observers"] }
+}
+# Local registry proxy settings can be generated with kind/registry.sh.

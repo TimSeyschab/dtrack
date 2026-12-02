@@ -1,0 +1,5 @@
+# Set these to false when the respective cluster addon is already managed elsewhere.
+# install_ingress_controller   = false
+# install_kubernetes_replicator = false
+# ingress_class                 = "traefik"
+# ingress_https_node_port       = 30443

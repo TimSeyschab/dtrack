@@ -35,22 +35,12 @@ variable "postgres_storage_size" {
 
 variable "ingress_host" {
   type    = string
-  default = "dtrack.localhost"
+  default = "localhost"
 }
 
 variable "ingress_class" {
   type    = string
   default = "traefik"
-}
-
-variable "install_ingress_controller" {
-  type    = bool
-  default = true
-}
-
-variable "ingress_https_node_port" {
-  type    = number
-  default = 30443
 }
 
 variable "tls_secret_name" {
@@ -78,42 +68,33 @@ variable "api_storage_size" {
   default = "10Gi"
 }
 
-variable "sbom_resources" {
-  type    = object({ requests = map(string), limits = map(string) })
-  default = { requests = { cpu = "250m", memory = "256Mi" }, limits = { cpu = "2", memory = "2Gi" } }
-}
-
-variable "scan_schedule" {
+variable "sbom_namespace" {
   type    = string
-  default = "0 * * * *"
+  default = "sbom-operator"
+
+  validation {
+    condition     = !contains(["cnpg-system", "ingress-system", "replicator-system"], var.sbom_namespace)
+    error_message = "Use an application namespace distinct from the cluster add-on namespaces."
+  }
 }
 
-variable "cluster_id" {
+variable "admin_secret_name" {
   type    = string
-  default = "dtrack-poc"
+  default = "dtrack-bootstrap-admin"
 }
 
-variable "parent_project" {
+variable "bootstrap_api_url" {
   type    = string
-  default = "dtrack-poc-images"
+  default = null
 }
 
-variable "api_key_secret_name" {
+variable "vulnerability_secret_name" {
   type    = string
-  default = "dtrack-sbom-api"
+  default = null
 }
 
-variable "fallback_pull_secret" {
-  type    = string
-  default = ""
-}
-
-variable "registry_proxies" {
-  type    = list(string)
-  default = []
-}
-
-variable "insecure_http_registry" {
-  type    = bool
-  default = false
+variable "vulnerability_secret_revision" {
+  description = "Public resource version of the source credentials Secret, used to roll API pods."
+  type        = string
+  default     = null
 }
